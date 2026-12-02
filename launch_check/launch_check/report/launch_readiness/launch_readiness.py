@@ -177,10 +177,7 @@ def check_temporary_opening(company, on_date):
 		diff == 0,
 		BLOCKER,
 		amount=diff,
-		hint=_(
-			"Opening balances are not complete: the Temporary Opening account should net to zero once "
-			"every opening balance is entered. Enter the missing opening balances."
-		),
+		hint=_("Enter the missing opening balances. This account is zero once all of them are in."),
 	)
 
 
@@ -223,10 +220,7 @@ def check_zero_valued_stock(company):
 		count == 0,
 		WARNING,
 		count=count,
-		hint=_(
-			"These item and warehouse pairs have stock but a valuation rate of zero, so their stock value "
-			"is zero. Fix the opening stock rate with a Stock Reconciliation."
-		),
+		hint=_("Stock with a zero rate has zero value. Fix the rate with a Stock Reconciliation."),
 	)
 
 
@@ -239,10 +233,7 @@ def check_negative_stock(company):
 		count == 0,
 		WARNING,
 		count=count,
-		hint=_(
-			"These item and warehouse pairs are below zero. Enter the missing receipts or opening stock. "
-			"Check Allow Negative Stock in Stock Settings."
-		),
+		hint=_("Enter the missing receipts or opening stock, or allow negative stock in Stock Settings."),
 	)
 
 
@@ -262,10 +253,7 @@ def check_duplicate_tax_ids(party_doctype):
 		count == 0,
 		WARNING,
 		count=count,
-		hint=_(
-			"{0} tax IDs appear on more than one active {1}. Merge or disable the duplicates before "
-			"you start posting."
-		).format(count, _(party_doctype)),
+		hint=_("Merge or disable the duplicates before you start posting."),
 	)
 
 
@@ -294,10 +282,7 @@ def check_uom_conversions():
 		count == 0,
 		WARNING,
 		count=count,
-		hint=_(
-			"These items use a purchase or sales UOM that differs from the stock UOM but has no row in "
-			"the item's UOM conversion table. Add the conversion factor."
-		),
+		hint=_("Add the conversion factor to the item's UOM table."),
 	)
 
 
@@ -317,7 +302,5 @@ def check_drafts(company):
 		total == 0,
 		WARNING,
 		count=total,
-		hint=_("Submit or delete these drafts, or leave them out if they are test data: {0}.").format(
-			", ".join(parts)
-		),
+		hint=_("Submit or delete these, or ignore test data: {0}.").format(", ".join(parts)),
 	)

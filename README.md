@@ -4,6 +4,13 @@ Go-live readiness checks for ERPNext on Frappe v16. It reads your data and chang
 
 Before you start posting real transactions, **Launch Readiness** shows in one place what is still wrong with the opening setup: opening balances that do not net to zero, company defaults that are missing, stock without a valuation, duplicate customers and suppliers, and test documents left in draft.
 
+![Launch Readiness on a demo company with go-live problems: 3 checks passed, 5 warnings, 2 blockers](screenshots/01-launch-readiness-problems.png)
+
+After the blockers are fixed, then everything:
+
+![Launch Readiness after the two blockers are fixed: 5 passed, 5 warnings, 0 blockers](screenshots/02-blockers-fixed.png)
+![Launch Readiness with every check passing](screenshots/03-all-clear.png)
+
 ## Launch Readiness
 
 Pick a company and a go-live date. Each check shows **Pass**, **Warning** or **Blocker**, a count, an amount where it applies, and a short hint on what to do.
